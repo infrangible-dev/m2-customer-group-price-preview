@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="infrangible_customer_group_price_preview" resource="default" engine="innodb" comment="Previews of the Prices of Customer Groups">
+        <column xsi:type="int" name="preview_id" unsigned="true" nullable="false" identity="true" comment="Preview ID"/>
+        <column xsi:type="int" name="customer_group_id" unsigned="true" nullable="false" comment="Customer Group ID"/>
+        <column xsi:type="int" name="product_id" unsigned="true" nullable="true" comment="ID of the Product to Buy"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" default="0" comment="Store ID"/>
+        <column xsi:type="text" name="text" nullable="true" comment="Text"/>
+        <column xsi:type="int" name="position" unsigned="true" nullable="false" default="0" comment="Position"/>
+        <column xsi:type="boolean" name="active" nullable="false" default="0" comment="Active"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="preview_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="INFRANGIBLE_CSTR_GROUP_PRICE_PREVIEW_GROUP_ID" table="infrangible_customer_group_price_preview" column="customer_group_id" referenceTable="customer_group" referenceColumn="customer_group_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="INFRANGIBLE_CSTR_GROUP_PRICE_PREVIEW_PRODUCT_ID" table="infrangible_customer_group_price_preview" column="product_id" referenceTable="catalog_product_entity" referenceColumn="entity_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="INFRANGIBLE_CSTR_GROUP_PRICE_PREVIEW_STORE_ID" table="infrangible_customer_group_price_preview" column="store_id" referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+    </table>
+</schema>

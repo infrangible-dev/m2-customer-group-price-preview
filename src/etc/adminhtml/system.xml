@@ -26,6 +26,14 @@
                         <field id="enabled">1</field>
                     </depends>
                 </field>
+                <field id="order" translate="label comment" type="select" sortOrder="25" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Order of the Price Previews</label>
+                    <comment>Decides which ones are shown if there are more price previews than the number.</comment>
+                    <source_model>Infrangible\CustomerGroupPricePreview\Model\Config\Source\Order</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
                 <field id="tier_prices" translate="label" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Show Prices for Larger Quantities</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>

@@ -16,6 +16,7 @@ use Infrangible\Core\Helper\Product as ProductHelper;
 use Infrangible\Core\Helper\Registry;
 use Infrangible\Core\Helper\Stores;
 use Infrangible\Core\Model\TextTemplate;
+use Infrangible\CustomerGroupPricePreview\Model\Config\Source\Order;
 use Infrangible\CustomerGroupPricePreview\Model\Hint;
 use Infrangible\CustomerGroupPricePreview\Model\HintFinder;
 use Infrangible\CustomerGroupPricePreview\Model\OfferCollector;
@@ -85,11 +86,12 @@ class ProductPage extends Template implements IdentityInterface
 
             $this->hints = $product === null || $product->getData('price_preview_hidden') ? [] :
                 $this->hintFinder->getHints(
-                    $this->variables->intValue($product->getId()),
+                    $product,
                     $this->storeHelper->getStoreId(),
                     $this->storeHelper->getWebsiteId(),
                     $this->getCustomerGroupId(),
-                    $this->variables->intValue($this->storeHelper->getStoreConfig(self::CONFIG_PATH . 'count', 1))
+                    $this->variables->intValue($this->storeHelper->getStoreConfig(self::CONFIG_PATH . 'count', 1)),
+                    $this->getSetting('order') === Order::LOWEST_PRICE
                 );
         }
 

@@ -10,13 +10,14 @@ declare(strict_types=1);
 
 namespace Infrangible\CustomerGroupPricePreview\Test\Unit\Model;
 
+use FeWeDev\Base\Variables;
 use Infrangible\Core\Helper\Product as ProductHelper;
 use Infrangible\CustomerGroupPricePreview\Model\Hint;
 use Infrangible\CustomerGroupPricePreview\Model\HintFactory;
 use Infrangible\CustomerGroupPricePreview\Model\HintFinder;
 use Infrangible\CustomerGroupPricePreview\Model\Offer;
-use Infrangible\CustomerGroupPricePreview\Model\OfferCollector;
 use Infrangible\CustomerGroupPricePreview\Model\Price;
+use Infrangible\CustomerGroupPricePreview\Model\ProductOffers;
 use Infrangible\CustomerGroupPricePreview\Model\ResourceModel\GroupPrices;
 use Magento\Catalog\Model\Product;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -35,6 +36,7 @@ class HintFinderTest extends TestCase
      * @param Offer[] $offers
      * @param int $limit
      * @param array $expected customer groups with the ID of the product
+     * @param bool $isLowestPriceFirst
      *
      * @phpstan-param array<int, int|null> $expected
      *
@@ -42,10 +44,10 @@ class HintFinderTest extends TestCase
      * @return void
      */
     #[DataProvider('getOffers')]
-    public function testHints(array $offers, int $limit, array $expected): void
+    public function testHints(array $offers, int $limit, array $expected, bool $isLowestPriceFirst = false): void
     {
-        $offerCollector = $this->createStub(OfferCollector::class);
-        $offerCollector->method('getOffers')->willReturn($offers);
+        $productOffers = $this->createStub(ProductOffers::class);
+        $productOffers->method('getOffers')->willReturn($offers);
 
         $prices = [1 => 100.0, 2 => 80.0, 3 => 70.0, 4 => 100.0, 5 => 120.0];
 
@@ -61,8 +63,8 @@ class HintFinderTest extends TestCase
         $productHelper = $this->createStub(ProductHelper::class);
         $productHelper->method('loadProduct')->willReturnCallback($this->getProduct(...));
 
-        $hints = (new HintFinder($offerCollector, $groupPrices, $hintFactory, $productHelper))
-            ->getHints(10, 1, 1, 1, $limit);
+        $hints = (new HintFinder($productOffers, $groupPrices, $hintFactory, $productHelper, new Variables()))
+            ->getHints($this->getProduct(10), 1, 1, 1, $limit, $isLowestPriceFirst);
 
         $result = [];
 
@@ -76,7 +78,7 @@ class HintFinderTest extends TestCase
     /**
      * Returns offers with the expected customer groups and products.
      *
-     * @return array<string, array{Offer[], int, array<int, int|null>}>
+     * @return array<string, array{0: Offer[], 1: int, 2: array<int, int|null>, 3?: bool}>
      */
     public static function getOffers(): array
     {
@@ -94,7 +96,15 @@ class HintFinderTest extends TestCase
             'first one within limit'    => [[new Offer(2, 20), new Offer(3, 30)], 1, [2 => 20]],
             'several groups'            => [[new Offer(2, 20), new Offer(3, 30)], 5, [2 => 20, 3 => 30]],
             'group with two products'   => [[new Offer(2, 20), new Offer(2, 30)], 5, [2 => 20]],
-            'disabled with the limit 0' => [[new Offer(2, 20)], 0, []]
+            'disabled with the limit 0' => [[new Offer(2, 20)], 0, []],
+            'lowest price first'        => [[new Offer(2, 20), new Offer(3, 30)], 1, [3 => 30], true],
+            'lowest price available'    => [[new Offer(2, 20), new Offer(3, 99)], 1, [2 => 20], true],
+            'all, lowest price first'   => [
+                [new Offer(4, 40), new Offer(2, 20), new Offer(3, 30)],
+                5,
+                [3 => 30, 2 => 20],
+                true
+            ]
         ];
     }
 

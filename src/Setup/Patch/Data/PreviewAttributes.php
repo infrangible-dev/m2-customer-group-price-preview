@@ -46,25 +46,7 @@ class PreviewAttributes implements DataPatchInterface
     {
         $categorySetup = $this->categorySetupFactory->create(['setup' => $this->moduleDataSetup]);
 
-        $attributes = [
-            'price_preview_hidden' => [
-                'type'       => 'int',
-                'label'      => 'Hide Price Preview',
-                'input'      => 'boolean',
-                'source'     => Boolean::class,
-                'default'    => '0',
-                'sort_order' => 300
-            ],
-            'price_preview_text'   => [
-                'type'       => 'text',
-                'label'      => 'Text of the Price Preview',
-                'input'      => 'textarea',
-                'note'       => 'Empty: the general text. Placeholders: {{product}}, {{price}} and {{group}}.',
-                'sort_order' => 310
-            ]
-        ];
-
-        foreach ($attributes as $code => $attribute) {
+        foreach ($this->getAttributes() as $code => $attribute) {
             if (! $categorySetup->getAttributeId(Product::ENTITY, $code)) {
                 $categorySetup->addAttribute(
                     Product::ENTITY,
@@ -100,5 +82,32 @@ class PreviewAttributes implements DataPatchInterface
     public function getAliases(): array
     {
         return [];
+    }
+
+    /**
+     * Returns the attributes with their settings.
+     *
+     * @return array
+     * @phpstan-return array<string, array<string, int|string>>
+     */
+    protected function getAttributes(): array
+    {
+        return [
+            'price_preview_hidden' => [
+                'type'       => 'int',
+                'label'      => 'Hide Price Preview',
+                'input'      => 'boolean',
+                'source'     => Boolean::class,
+                'default'    => '0',
+                'sort_order' => 300
+            ],
+            'price_preview_text'   => [
+                'type'       => 'text',
+                'label'      => 'Text of the Price Preview',
+                'input'      => 'textarea',
+                'note'       => 'Empty: the general text. Placeholders: {{product}}, {{price}} and {{group}}.',
+                'sort_order' => 310
+            ]
+        ];
     }
 }

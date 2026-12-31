@@ -2,7 +2,7 @@
     "name": "infrangible/m2-customer-group-price-preview",
     "description": "Shows on the product page which price a customer would get in another customer group, and which product to buy for it.",
     "type": "magento2-module",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "license": "MIT",
     "keywords": [
         "Magento",

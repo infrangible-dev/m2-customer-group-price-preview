@@ -11,6 +11,7 @@
             <product_page>
                 <enabled>1</enabled>
                 <count>1</count>
+                <order>position</order>
                 <tier_prices>0</tier_prices>
             </product_page>
         </infrangible_customergrouppricepreview>

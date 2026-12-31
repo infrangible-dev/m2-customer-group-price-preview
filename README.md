@@ -41,8 +41,13 @@ it.
 
 ## Settings of single products
 
-Products have two attributes in the group "Advanced Pricing", each per store view:
+Products have these attributes in the group "Advanced Pricing", each per store view:
 
+- Customer Group of the Price Preview: connects the product directly with a customer group. Only the price of this group
+  is shown, the other price previews are not checked. This needs neither an entry under Price Previews nor another
+  module.
+- Product to Buy (SKU): the product that leads to this group. Without a selected group, only the price previews of this
+  product are checked.
 - Hide Price Preview: shows no price preview for the product
 - Text of the Price Preview: own text for the product
 
@@ -54,6 +59,7 @@ Stores > Configuration > Infrangible Solutions > Price Previews, per store view.
 |----------------------------------|--------------------------------------------------------------------|
 | Enabled                          | Yes                                                                |
 | Number of Price Previews         | 1                                                                  |
+| Order of the Price Previews      | By Position and Priority, or Lowest Price First                    |
 | Show Prices for Larger Quantities| No                                                                 |
 | Text with a Product              | "If you buy {{product}}, you get this product for {{price}}."      |
 | Text without a Product           | "Customers of the group "{{group}}" pay {{price}}."                |

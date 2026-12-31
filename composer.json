@@ -1,0 +1,51 @@
+{
+    "name": "infrangible/m2-customer-group-price-preview",
+    "description": "Shows on the product page which price a customer would get in another customer group, and which product to buy for it.",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "license": "MIT",
+    "keywords": [
+        "Magento",
+        "Magento 2",
+        "Adobe Commerce",
+        "Customer groups",
+        "Customer group prices",
+        "Tier prices",
+        "Membership prices",
+        "Price hint"
+    ],
+    "homepage": "https://www.infrangible.dev/modules/customer-group-price-preview",
+    "authors": [
+        {
+            "name": "Andreas Knollmann",
+            "email": "a.knollmann@seak.dev",
+            "homepage": "https://www.seak.dev",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "fewedev/base": "~2.4.3",
+        "infrangible/m2-backend-widget": "~4.0.10",
+        "infrangible/m2-core": "~5.0.14",
+        "infrangible/m2-foundation": "~3.0.3",
+        "magento/framework": "~103.0.6",
+        "magento/module-catalog": "~104.0.6",
+        "magento/module-config": "~101.2.6",
+        "magento/module-customer": "~103.0.6",
+        "magento/module-eav": "~102.1.6",
+        "magento/module-store": "~101.1.6",
+        "magento/module-tax": "~100.4.6"
+    },
+    "autoload": {
+        "files": [
+            "src/registration.php"
+        ],
+        "psr-4": {
+            "Infrangible\\CustomerGroupPricePreview\\": "src"
+        }
+    },
+    "require-dev": {
+        "infrangible/phpstan-magento": "~1.2.0"
+    }
+}

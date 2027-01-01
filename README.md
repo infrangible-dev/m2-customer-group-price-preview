@@ -81,6 +81,9 @@ It gets the ID of the store view in `store_id`, and in `result` a data object wi
 
 The output on the product page is made for Luma and themes based on it.
 
+For the Hyvä theme:
+[Infrangible Customer Group Price Preview Hyvä](https://www.infrangible.dev/modules/customer-group-price-preview-hyva).
+
 ## Installation
 
 ```bash
